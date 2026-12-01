@@ -88,6 +88,18 @@ class Budget:
             with self.lock:
                 self.block("Unsupported request shape; refused before API call")
             raise BudgetExceeded("Unsupported request shape")
+        if stage == "SiteOne AI" and path == "/v1/chat/completions" and body.get("model") == "gpt-6.1-terra":
+            # The pinned SiteOne build sends legacy fields for unrecognized model names.
+            # Use the actual completion bound for admission and the upstream request.
+            bounds = [key for key in ("max_tokens", "max_completion_tokens") if key in body]
+            if len(bounds) != 1:
+                with self.lock:
+                    self.block("SiteOne Terra requires exactly one output token bound")
+                raise BudgetExceeded("SiteOne Terra requires exactly one output token bound")
+            bound = body.pop(bounds[0])
+            body["max_completion_tokens"] = bound
+            for field in ("temperature", "top_p", "top_logprobs", "logprobs"):
+                body.pop(field, None)
         if path == "/v1/responses":
             output_key = "max_output_tokens"
         else:

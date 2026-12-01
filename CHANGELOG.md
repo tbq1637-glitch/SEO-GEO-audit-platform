@@ -1,5 +1,12 @@
 # CHANGELOG — SEO + GEO Audit Platform
 
+## 2026-12-01 — Step 4 model migration (V2 only)
+
+- Replace GPT-5 mini with GPT-6.1 Terra for SiteOne AI SEO and the default screenshot review before the December 11 API retirement. Preserve the screenshot model override.
+- The pinned SiteOne build sends legacy Chat Completions fields for Terra. Normalize only the SiteOne Terra request before budget admission: preserve one positive completion bound and omit incompatible sampling fields. The screenshot review remains on Responses.
+- Keep the company API secret reference, existing OpenAI token caps, SerpApi search limit, and reporting flow unchanged. Do not merge into main.
+- Offline regression coverage checks request shaping, budget enforcement, and unaffected stages. No paid audit or live model acceptance was run for this change. On the next authorized landing-page audit, verify a substantive SiteOne report, confirmed Terra usage for both stages, and an analysed target with valid desktop and mobile captures.
+
 ## 2026-11-24 — Unique competitor page admission (V2 only)
 
 - Root cause: reused URLs were counted again per query, exact-host target filtering missed aliases and redirects, and skipped candidates consumed the first-ten-result window.

@@ -206,8 +206,9 @@ def visual_analysis(item):
         return {"status": "not_tested", "reason": "Images too large for bounded analysis"}
     try:
         from openai import OpenAI
+        model = os.getenv("VISUAL_AUDIT_MODEL", "gpt-6.1-terra")
         res = OpenAI(timeout=150, max_retries=0).responses.create(
-            model=os.getenv("VISUAL_AUDIT_MODEL", "gpt-5-mini"),
+            model=model,
             input=[{"role": "user", "content": inputs}],
             max_output_tokens=3000,
         )
@@ -220,7 +221,7 @@ def visual_analysis(item):
         reason = getattr(incomplete_details, "reason", None)
         details = {"response_status": response_status,
                    "incomplete_reason": reason, "usage": usage_data,
-                   "model": os.getenv("VISUAL_AUDIT_MODEL", "gpt-5-mini")}
+                   "model": model}
         if response_status != "completed" or incomplete_details is not None:
             # Keep partial evidence for diagnosis, but do not send it to STEP 5
             # as if the visual review were complete.

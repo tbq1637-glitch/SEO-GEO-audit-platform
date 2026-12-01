@@ -99,7 +99,7 @@ jobs:
           done
           python scripts/token_budget.py run 'SiteOne AI' -- siteone-crawler --url="$AUDIT_URL" --single-page \
             --workers=1 --max-reqs-per-sec=1 \
-            --ai-provider=openai --ai-endpoint=__BUDGET_ENDPOINT__ --ai-model=gpt-5-mini --ai-actions=seo \
+            --ai-provider=openai --ai-endpoint=__BUDGET_ENDPOINT__ --ai-model=gpt-6.1-terra --ai-actions=seo \
             --ai-max-pages=1 --ai-cache-dir=reports/step4/siteone_ai_cache \
             --output-json-file=reports/step4/siteone_ai_seo.json \
             --output-html-report=reports/step4/siteone_ai_seo.html \
